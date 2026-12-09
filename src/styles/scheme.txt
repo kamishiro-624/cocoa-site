@@ -1,0 +1,14 @@
+  textPrimary: '#1b1824',    // Deep coat charcoal-violet (Main body copy)
+  textSecondary: '#461f68',  // Deep plum (Subheadings & labels)
+  textMuted: '#6b5e7a',      // Muted slate-purple (Captions, timestamps, placeholders)
+
+  purplePrimary: '#7e3af2',  // Vibrant Bellflower Purple (Headings, links, primary buttons)
+  purpleHover: '#6c2bd9',    // Deeper purple (Hover states)
+  cyanAccent: '#0d9488',     // Deepened hair-streak teal-cyan (Tags, active indicators, secondary links)
+  goldAccent: '#b45309',     // Deepened eye amber-gold (Badges, stars, warnings)
+
+  surfaceSoft: '#faf5ff',    // Very pale lavender (Cards, sidebars, table zebra rows)
+  surfaceCyan: '#f0fdfa',    // Faint cyan tint (Highlight callouts / badges)
+  surfaceGold: '#fffbeb',    // Faint gold tint (Notice banners)
+  borderSubtle: '#e9d5ff',   // Soft lilac border (Dividers, card outlines, inputs)
+  borderStrong: '#bb88ee',   // Official Rui Bellflower Purple (Active input borders & focus rings)

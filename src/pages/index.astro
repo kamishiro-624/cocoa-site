@@ -1,8 +1,11 @@
 ---
 import GithubIcon from '../assets/github-icon.svg';
 import YoutubeIcon from '../assets/youtube-icon.svg';
+import kamiImage from '../assets/kami-profile.png';
 
 import '../styles/global.css';
+
+import { Image } from 'astro:assets';
 ---
 
 <!doctype html>
@@ -13,18 +16,31 @@ import '../styles/global.css';
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     </head>
 
-    <body class="bg-neutral-950">
-        <div class="px-16 pt-2">
-            <h1 class="text-4xl font-bold text-neutral-300 mb-4">Kamishiro</h1>
-            <p class="text-neutral-400">Hello, I'm Kamishiro, and this is just filler text.</p>
-        </div>
+    <body class="bg-[#faf5ff] mx-20 my-20">
+        <div class="flex gap-2">
 
+            <div class="my-5 ml-5">
+                <Image 
+                    src={kamiImage} 
+                    class="size-48 rounded-full object-cover object-top outline-[#b45309] outline-4" 
+                    alt="picture"
+                />
+            </div>
+            
+            <div class="mx-8 mt-8">
+                <h1 class="text-6xl font-black text-[#8f62dd] mb-4">Kamishiro</h1>
+
+                <p class="text-[#461f68] text-2xl">Hello, I'm Kamishiro, and this is just filler text :3</p>
+            </div>
+
+        </div>
+    
         <div class="px-16 mt-8 flex gap-4">
             <a href="https://github.com/kamishiro-624/" target="_blank">
                 <GithubIcon width="40" />
             </a>
             <a href="https://youtube.com/@kamishiro.624" target="_blank">
-                <YoutubeIcon width="40"/>
+                <YoutubeIcon width="40" />
             </a>
         </div>
 
