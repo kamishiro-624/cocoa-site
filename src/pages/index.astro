@@ -1,12 +1,12 @@
 ---
-import GithubIcon from '../assets/github-icon.svg';
-import YoutubeIcon from '../assets/youtube-icon.svg';
-import kamiImage from '../assets/kami-profile.png';
+import GithubIcon from "../assets/github-icon.svg";
+import YoutubeIcon from "../assets/youtube-icon.svg";
+import kamiImage from "../assets/kami-profile.png";
 
-import '../styles/global.css';
-import Navbar from '../components/navbar.astro';
+import "../styles/global.css";
+import Navbar from "../components/navbar.astro";
 
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
 ---
 
 <!doctype html>
@@ -21,35 +21,61 @@ import { Image } from 'astro:assets';
         <title>Kamishiro</title>
     </head>
 
-    <body class="bg-[#faf5ff] mx-20 my-20">
+    <body class="bg-[#faf5ff] mx-7 sm:mx-20 my-20">
         <Navbar />
-        <div class="flex gap-2">
-
-            <div class="my-5 ml-5">
-                <Image 
-                    src={kamiImage} 
-                    class="size-48 rounded-full object-cover object-top outline-[#b45309] outline-4" 
+        <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex flex-col items-center my-5 sm:ml-5">
+                <Image
+                    src={kamiImage}
+                    class="shrink-0 size-48 max-w-md rounded-full object-cover object-top outline-[#b45309] outline-4"
                     alt="picture"
                 />
+
+                <div class="mt-8 flex gap-4 justify-center">
+                    <a
+                        href="https://github.com/kamishiro-624/"
+                        target="_blank"
+                        class="w-10 h-10 fill-[#1b1824] hover:fill-[#2C2538]"
+                    >
+                        <GithubIcon />
+                    </a>
+                    <a
+                        href="https://youtube.com/@kamishiro.624"
+                        target="_blank"
+                        class="w-10 h-10 fill-[#1b1824] hover:fill-[#2C2538]"
+                    >
+                        <YoutubeIcon />
+                    </a>
+                </div>
             </div>
-            
-            <div class="mx-8 mt-8">
-                <h1 class="text-6xl font-black text-[#8f62dd] mb-4">Kamishiro</h1>
 
-                <p class="text-[#461f68] text-2xl">Hello, I'm <span class="text-[#8f62dd] text-2xl font-bold">Kamishiro</span>, an aspiring high school software developer.</p>
-                <p class="text-[#6b5e7a]">Place holder text belongs here where the text will be replaced with non-placeholder text after the placeholder text has been replaced by the other text.</p>
+            <div class="mx-8 mt-0 sm:mt-8">
+                <h1 class="text-center sm:text-left text-6xl font-black text-[#8f62dd] mb-4">
+                    Kamishiro
+                </h1>
+
+                <p class="text-[#461f68] text-2xl">
+                    Hello, I'm{" "}
+                    <span class="text-[#8f62dd] text-2xl font-bold">
+                        Kamishiro
+                    </span>
+                    , an aspiring high school software developer.
+                </p>
+                <p class="text-[#6b5e7a] mt-1">
+                    Place holder text belongs here where the text will be
+                    replaced with non-placeholder text after the placeholder
+                    text has been replaced by the other text. After replacing
+                    the placeholder text, the text not replaced by the
+                    placeholder text will not be replaced by placeholder text
+                    because the placeholder text has already been replaced by
+                    non-placeholder test. The text that has been replaced by the
+                    placeholder text before the placeholder text has been
+                    replaced by the other text is the non-placeholder text that
+                    preceded the placeholder text, meaning the placeholder text
+                    is actually the other text that was supposed to replace the
+                    placeholder text.
+                </p>
             </div>
-
         </div>
-    
-        <div class="px-16 mt-8 flex gap-4">
-            <a href="https://github.com/kamishiro-624/" target="_blank">
-                <GithubIcon width="40" />
-            </a>
-            <a href="https://youtube.com/@kamishiro.624" target="_blank">
-                <YoutubeIcon width="40" />
-            </a>
-        </div>
-
     </body>
 </html>
