@@ -1,0 +1,22 @@
+---
+const pages = [
+    { name: 'Home', url: '/' },
+    { name: 'Projects', url: '/projects' }
+]
+---
+
+<nav class="flex items-center justify-between bg-[#faf5ff] p-4">
+  <a href="/" class="text-lg font-bold text-[#1b1824]">kamishiro.dev</a>
+
+  <ul class="flex list-none gap-4 m-0 p-0">
+
+    {pages.map((item) => (
+      <li>
+        <a href={item.url} class="text-[#1b1824] hover:text-[#6c2bd9]">
+          {item.name}
+        </a>
+      </li>
+    ))}
+    
+  </ul>
+</nav>

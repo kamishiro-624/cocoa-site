@@ -1,0 +1,34 @@
+---
+import kamiImage from '../assets/kami-profile.png';
+
+import Navbar from '../components/navbar.astro';
+import Tile from '../components/project-tile.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href={kamiImage.src} />
+        <!-- Change this later??? -->
+
+        <title>Kamishiro</title>
+    </head>
+    <body class="bg-[#faf5ff] mx-20 my-20">
+        <Navbar />
+        <div class="grid grid-cols-3 gap-4 mt-8">
+            <Tile
+                title="HousingQOL" 
+                description="A ChatTriggers module with various features for Hypixel Housing"
+                image={kamiImage.src} 
+                href="https://github.com/kamishiro-624/HousingQOL"
+            />
+            <Tile title="Project 2" description="Description for project 2" image={kamiImage.src} href=""/>
+            <Tile title="Project 3" description="Description for project 3" image={kamiImage.src} href=""/>
+        </div>
+
+    </body>
+</html>
