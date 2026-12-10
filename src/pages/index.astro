@@ -105,6 +105,7 @@ import { Image } from "astro:assets";
             <!-- TODO: Anchor the header at the top of the terminal -->
             <div id="about-me-terminal" class="
                 flex flex-col
+                flex-1 overflow-y-auto
                 select-none 
                 bg-[#1b1824] 
                 w-auto 
@@ -118,7 +119,19 @@ import { Image } from "astro:assets";
                 border-2
                 border-[#4a2d64]
             ">
-            <div class="shrink-0 border-b border-[#461f68] bg-[#14111a] px-3.5 py-2 text-sm text-[#988ba8] font-mono">about me.cmd</div>
+
+            <div class="
+                overflow-y-auto
+                shrink-0 
+                border-b 
+                border-[#461f68] 
+                bg-[#14111a] 
+                px-3.5 py-2 
+                text-sm 
+                text-[#988ba8] 
+                font-mono
+            ">about me.cmd</div>
+
                 <AboutMeTerminal />
             </div>
         </div>
