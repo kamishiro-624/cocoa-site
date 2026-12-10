@@ -1,0 +1,70 @@
+---
+const messages = [
+    { prefix: "KAMI", text: "Text here or something!" },
+    { prefix: "KAMI", text: "Another message!" },
+    { prefix: "KAMI", text: "Something else???" },
+    { prefix: "KAMI", text: "AMAZING MESSAGE WHAAAT!!" },
+    { prefix: "KAMI", text: "Super rare message!" },
+    { prefix: "KAMI", text: "These are placeholders btw.." },
+    { prefix: "KAMI", text: "sudo rm -rf /home/kami/terminal.txt" },
+    { prefix: "KAMI", text: "AHHHHHHHHHHHHHHHH" },
+];
+---
+
+<p class="text-[#0d9488] mx-3 mt-2">
+    <span class="text-[#00FF00]">HINT</span> Click me to see another message!
+</p>
+
+<script define:vars={{ messages }}>
+    const terminal = document.getElementById("about-me-terminal");
+
+    let lastRand = 0;
+    
+    let isTyping = false;
+    let skipTyping = false;
+
+    terminal.addEventListener("click", async () => {
+        if (isTyping) {
+            skipTyping = true;
+            return;
+        }
+
+        isTyping = true;
+        skipTyping = false;
+
+        let r;
+        do {
+            r = Math.floor(Math.random() * messages.length);
+        } while (messages.length > 1 && r === lastRand);
+
+        lastRand = r;
+
+        const newMessage = document.createElement("p");
+        newMessage.classList.add("text-[#0d9488]", "mx-3", "my-2");
+
+        const prefixSpan = document.createElement("span");
+        prefixSpan.className = "text-[#00FF00]";
+        prefixSpan.textContent = messages[r].prefix + " ";
+
+        const textNode = document.createTextNode("");
+
+        newMessage.appendChild(prefixSpan);
+        newMessage.appendChild(textNode);
+        terminal.appendChild(newMessage);
+
+        const text = messages[r].text;
+        for (let i = 0; i < text.length; i++) {
+            if (skipTyping) {
+                textNode.textContent = text;
+                break;
+            }
+            textNode.textContent += text[i];
+            terminal.scrollTop = terminal.scrollHeight;
+            await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+
+        terminal.scrollTop = terminal.scrollHeight;
+        isTyping = false;
+        skipTyping = false;
+    });
+</script>

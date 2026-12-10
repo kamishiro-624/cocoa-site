@@ -1,10 +1,13 @@
 ---
 import GithubIcon from "../assets/github-icon.svg";
 import YoutubeIcon from "../assets/youtube-icon.svg";
-import kamiImage from "../assets/kami-profile.png";
+import KamiPFP from "../assets/kami-profile.png";
+import KamiBanner from "../assets/kami-banner.jpeg";
 
 import "../styles/global.css";
 import Navbar from "../components/navbar.astro";
+import BannerParallax from "../components/banner-parallax.astro";
+import AboutMeTerminal from "../components/aboutme-terminal.astro";
 
 import { Image } from "astro:assets";
 ---
@@ -15,7 +18,7 @@ import { Image } from "astro:assets";
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/svg+xml" href={kamiImage.src} />
+        <link rel="icon" type="image/svg+xml" href={KamiPFP.src} />
         <!-- Change this later??? -->
 
         <title>Kamishiro</title>
@@ -26,7 +29,7 @@ import { Image } from "astro:assets";
         <div class="flex flex-col sm:flex-row gap-2">
             <div class="flex flex-col items-center my-5 sm:ml-5">
                 <Image
-                    src={kamiImage}
+                    src={KamiPFP}
                     class="shrink-0 size-48 max-w-md rounded-full object-cover object-top outline-[#b45309] outline-4"
                     alt="picture"
                 />
@@ -77,5 +80,32 @@ import { Image } from "astro:assets";
                 </p>
             </div>
         </div>
+
+        <BannerParallax bgImage={KamiBanner.src} height={35} speed={0.5} />
+        <div>
+            <h1 class="text-center text-4xl font-black text-[#1b1824] mb-4">
+                About Me
+            </h1>
+        </div>
+
+        <div class="my-10 sm:mx-10 flex flex-col sm:flex-row gap-8 text-center sm:text-left">
+            <p class="text-[#6b5e7a] mt-1 w-auto sm:w-3/5">
+                I know a few languages, including basic C, Java, HTML, CSS, JS,
+                TS, and some Luau. I plan to learn a few more lower level
+                languages like C++ and Rust, and I also plan to learn a few web
+                development frameworks like ReactJS and Vue.
+                    <br><br>
+                I enjoy making small projects like game clients and engines, especially
+                for games that I play often like Project Sekai and Minecraft. Other than
+                coding, I'm a seasoned pianist and flautist. I'm currently looking for
+                opportunities to apply my coding skills to music in some way, as both fields
+                interest me greatly.
+            </p>
+
+            <div id="about-me-terminal" class="select-none bg-[#121212] w-auto sm:w-2/5 px-0 py-0 rounded-lg shadow-lg h-60 overflow-y-hidden">
+                <AboutMeTerminal />
+            </div>
+        </div>
+        
     </body>
 </html>
