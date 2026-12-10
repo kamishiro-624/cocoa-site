@@ -1,31 +1,85 @@
 ---
-import Navbar from '../components/navbar.astro';
+import Navbar from "../components/navbar.astro";
+import Card from "../components/about/about-card.astro";
+import Carousel from "../components/about/carousel.astro";
 
-import bannerImage from '../assets/kami-banner.jpeg' // placeholder for now
+import bannerImage from "../assets/kami-banner.jpeg"; // placeholder for now
 
-import '../styles/global.css';
+import "../styles/global.css";
+
+const images = [bannerImage.src, bannerImage.src, bannerImage.src];
 ---
 
 <!doctype html>
 
 <html>
-<head>
-    <title>Kamishiro - About</title>
-</head>
+    <head>
+        <title>Kamishiro - About</title>
+    </head>
 
-<body class="bg-[#faf5ff] mx-7 sm:mx-20 my-20">
-    <Navbar />
-    
-    <div class="relative flex items-center justify-center h-64 w-full overflow-hidden">
-        <img 
-            src={bannerImage.src} 
-            alt="Banner background" 
-            class="absolute inset-0 w-full h-full object-cover opacity-30" 
-        />
-        <div class="absolute inset-0 flex items-center justify-center bg-[#1b18246a]">
-            <h1 class="text-6xl font-extrabold text-[#faf5ff] text-center">About Me</h1>
+    <body class="bg-[#faf5ff] mx-7 sm:mx-20 my-20">
+        <Navbar />
+
+        <div class="relative flex items-center justify-center h-64 w-full overflow-hidden">
+            <img
+                src={bannerImage.src}
+                alt="Banner background"
+                class="absolute inset-0 w-full h-full object-cover opacity-30"
+            />
+            <div class="absolute inset-0 flex items-center justify-center bg-[#1b18246a]">
+                <h1 class="text-7xl font-extrabold text-[#faf5ff] text-center">
+                    About Me
+                </h1>
+            </div>
         </div>
-    </div>
 
-</body>
+        <div class="mx-7 mt-18">
+            <Card>
+                <h2 class="text-4xl font-bold text-[#1b1824] mb-4">Header</h2>
+                <div class="flex flex-row">
+                    <p class="text-2xl text-[#6b5e7a] w-3/5 mr-20">
+                        Place holder text belongs here where the text will be
+                        replaced with non-placeholder text after the placeholder
+                        text has been replaced by the other text. After
+                        replacing the placeholder text, the text not replaced by
+                        the placeholder text will not be replaced by placeholder
+                        text because the placeholder text has already been
+                        replaced by non-placeholder test. The text that has been
+                        replaced by the placeholder text before the placeholder
+                        text has been replaced by the other text is the
+                        non-placeholder text that preceded the placeholder text,
+                        meaning the placeholder text is actually the other text
+                        that was supposed to replace the placeholder text.
+                    </p>
+
+                    <Carousel images={images} class="h-auto w-2/5" />
+                </div>
+            </Card>
+
+            <Card>
+                <h2 class="text-4xl font-bold text-[#1b1824] mb-4">Header</h2>
+                <div class="flex flex-row">
+                    <p class="text-2xl text-[#6b5e7a] w-3/5 mr-20">
+                        Theres a lot less text on this one so that the image
+                        should be shorter i think the image will be shorter
+                        because there is less text but yeah yeah yeah yeah yeah
+                    </p>
+
+                    <Carousel images={images} class="h-auto w-2/5" />
+                </div>
+            </Card>
+
+            <Card>
+                <h2 class="text-4xl font-bold text-[#1b1824] mb-4">Header</h2>
+                <div class="flex flex-row">
+                    <p class="text-2xl text-[#6b5e7a] w-3/5 mr-20">
+                        There isnt that much text this time but the automatic
+                        height is overridden so that the image is still visible
+                    </p>
+
+                    <Carousel images={images} class="h-64 w-2/5" />
+                </div>
+            </Card>
+        </div>
+    </body>
 </html>

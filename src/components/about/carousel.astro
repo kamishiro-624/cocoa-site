@@ -1,0 +1,81 @@
+---
+interface Props {
+  images: string[];
+  class?: string;
+}
+
+const { images = [], class: className = '' } = Astro.props;
+
+const hasHeight = /\bh-/.test(className);
+const hasMargin = /\bm[xtrbl]?-/.test(className);
+---
+
+{images.length > 0 && (
+  <div
+    data-carousel
+    class:list={[
+      "relative w-full max-w-2xl overflow-hidden rounded-xl shadow-lg",
+      !hasHeight && "h-64",
+      !hasMargin && "mx-auto",
+      className,
+    ]}
+  >
+    <div
+      data-carousel-track
+      class="flex h-full transition-transform duration-500 ease-out absolute inset-0"
+    >
+      {images.map((src, index) => (
+        <img
+          src={src}
+          alt={`Slide ${index + 1}`}
+          class="w-full h-full shrink-0 object-cover object-center"
+        />
+      ))}
+    </div>
+
+    <button
+      type="button"
+      data-carousel-prev
+      aria-label="Previous slide"
+      class="absolute top-1/2 left-3 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition-colors"
+    >
+      &#10094;
+    </button>
+
+    <button
+      type="button"
+      data-carousel-next
+      aria-label="Next slide"
+      class="absolute top-1/2 right-3 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition-colors"
+    >
+      &#10095;
+    </button>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('[data-carousel-track]') as HTMLElement;
+    const prevBtn = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector('[data-carousel-next]');
+    const slides = track?.children;
+
+    if (!track || !slides || slides.length === 0) return;
+
+    let index = 0;
+
+    const updateCarousel = () => {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    };
+
+    nextBtn?.addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      updateCarousel();
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      updateCarousel();
+    });
+  });
+</script>

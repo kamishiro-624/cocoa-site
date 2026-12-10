@@ -6,8 +6,8 @@ import KamiBanner from "../assets/kami-banner.jpeg";
 
 import "../styles/global.css";
 import Navbar from "../components/navbar.astro";
-import BannerParallax from "../components/banner-parallax.astro";
-import AboutMeTerminal from "../components/aboutme-terminal.astro";
+import BannerParallax from "../components/index/banner-parallax.astro";
+import AboutMeTerminal from "../components/index/aboutme-terminal.astro";
 
 import { Image } from "astro:assets";
 ---
@@ -105,7 +105,6 @@ import { Image } from "astro:assets";
             <!-- TODO: Anchor the header at the top of the terminal -->
             <div id="about-me-terminal" class="
                 flex flex-col
-                flex-1 overflow-y-auto
                 select-none 
                 bg-[#1b1824] 
                 w-auto 
@@ -130,7 +129,7 @@ import { Image } from "astro:assets";
                 text-sm 
                 text-[#988ba8] 
                 font-mono
-            ">about me.cmd</div>
+            ">about-me.bat</div>
 
                 <AboutMeTerminal />
             </div>
