@@ -4,22 +4,22 @@ const messages = [
     { prefix: "KAMI", text: "Another message!" },
     { prefix: "KAMI", text: "Something else???" },
     { prefix: "KAMI", text: "AMAZING MESSAGE WHAAAT!!" },
-    { prefix: "KAMI", text: "Super rare message!" },
+    { prefix: "KAMI", text: "Super rare message!", textColor: "text-[#fbbf24]" },
     { prefix: "KAMI", text: "These are placeholders btw.." },
-    { prefix: "KAMI", text: "sudo rm -rf /home/kami/terminal.txt" },
+    { prefix: "KAMI", text: "sudo rm -rf /home/kami/terminal.txt", textColor: "text-[#bb88ee]" },
     { prefix: "KAMI", text: "AHHHHHHHHHHHHHHHH" },
 ];
 ---
 
-<p class="text-[#0d9488] mx-3 mt-2">
-    <span class="text-[#00FF00]">HINT</span> Click me to see another message!
+<p class="text-[#f3e8ff] mx-3 mt-2">
+    <span class="text-[#2dd4bf]">HINT</span> Click me to see another message!
 </p>
 
 <script define:vars={{ messages }}>
     const terminal = document.getElementById("about-me-terminal");
 
     let lastRand = 0;
-    
+
     let isTyping = false;
     let skipTyping = false;
 
@@ -40,10 +40,12 @@ const messages = [
         lastRand = r;
 
         const newMessage = document.createElement("p");
-        newMessage.classList.add("text-[#0d9488]", "mx-3", "my-2");
+        // text content
+        newMessage.classList.add(messages[r].textColor || "text-[#f3e8ff]", "mx-3", "my-2");
 
         const prefixSpan = document.createElement("span");
-        prefixSpan.className = "text-[#00FF00]";
+        // span
+        prefixSpan.className = messages[r].prefixColor || "text-[#8f62dd]";
         prefixSpan.textContent = messages[r].prefix + " ";
 
         const textNode = document.createTextNode("");
