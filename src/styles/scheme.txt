@@ -2,6 +2,7 @@
   textSecondary: '#461f68',  // Deep plum (Subheadings & labels)
   textMuted: '#6b5e7a',      // Muted slate-purple (Captions, timestamps, placeholders)
 
+  purpleMuted: '#8f62dd',    // Looks good as some titles 
   purplePrimary: '#7e3af2',  // Vibrant Bellflower Purple (Headings, links, primary buttons)
   purpleHover: '#6c2bd9',    // Deeper purple (Hover states)
   cyanAccent: '#0d9488',     // Deepened hair-streak teal-cyan (Tags, active indicators, secondary links)
