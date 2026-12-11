@@ -1,0 +1,36 @@
+---
+import Navbar from '../components/navbar.astro';
+import BlogCard from '../components/blog-card.astro';
+
+import '../styles/global.css';
+---
+
+<!doctype html>
+
+<html>
+<head>
+    <title>Kamishiro - Blog</title>
+</head>
+
+<body class="bg-[#faf5ff] mx-7 sm:mx-20 my-20">
+    <Navbar />
+    <div class="flex items-center justify-center">
+        <h1 class="text-4xl text-bold">Blog</h1>
+    </div>
+
+    <div class="flex flex-grid grid-cols-1 sm:grid-cols-4">
+        <BlogCard 
+            title="My First Blog Post" 
+            description="This is a brief description of my first blog post." 
+            image="/path/to/image.jpg" 
+            href="/blog/my-first-blog-post" 
+        />
+        <BlogCard 
+            title="Another Blog Post" 
+            description="This is a brief description of another blog post." 
+            image="/path/to/image2.jpg" 
+            href="/blog/another-blog-post" 
+        />
+    </div>
+</body>
+</html>
