@@ -1,6 +1,10 @@
 ---
-import kamiImage from '../assets/kami-profile.png';
+import KanjiliteImage from '../assets/project-icons/kanjilite-icon.png';
 import HQOLImage from '../assets/project-icons/hqol-icon.png';
+import CImage from '../assets/project-icons/c-icon.png';
+import JavaImage from '../assets/project-icons/java-icon.png';
+
+import kamiImage from '../assets/kami-profile.png';
 
 import Navbar from '../components/navbar.astro';
 import Tile from '../components/projects/project-tile.astro';
@@ -26,24 +30,28 @@ import '../styles/global.css';
                 description="A ChatTriggers module with various features for Hypixel Housing"
                 image={HQOLImage.src} 
                 href="https://github.com/kamishiro-624/HousingQOL"
+                tags={["JavaScript", "ChatTriggers", "Minecraft"]}
             />
             <Tile
                 title="kanjilite"
                 description="A static, unofficial client for WaniKani."
-                image={kamiImage.src}
+                image={KanjiliteImage.src}
                 href="https://github.com/kamishiro-624/kanjilite"
+                tags={["JavaScript", "React", "Vite", "WaniKani", "AI Assisted"]}
             />
             <Tile
                 title="C Projects"
                 description="A collection of small scripts and games I made in C!"
-                image={kamiImage.src}
+                image={CImage.src}
                 href="https://github.com/kamishiro-624/C-projects"
+                tags={["C", "Collection"]}
             />
             <Tile
                 title="Java Projects"
                 description="A collection of small scripts and games I made in Java!"
-                image={kamiImage.src}
+                image={JavaImage.src}
                 href="https://github.com/kamishiro-624/java-projects"
+                tags={["Java", "Collection"]}
             />
         </div>
 
