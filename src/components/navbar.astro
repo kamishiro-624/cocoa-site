@@ -16,27 +16,124 @@ const currentPath = rawPath === "/" ? "/" : rawPath.replace(/\/$/, "");
     kamishiro.dev
   </a>
 
-  <ul class="flex list-none gap-4 m-0 p-0">
-    {pages.map((item) => {
+  <button
+    type="button"
+    id="mobile-navbar-toggle"
+    aria-label="Open menu"
+    aria-expanded="false"
+    class="text-[#1b1824] md:hidden"
+  >
+    <svg
+      class="h-6 w-6"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+      />
+    </svg>
+  </button>
+
+  <div
+    id="mobile-backdrop"
+    class="fixed inset-0 z-40 hidden bg-black/40 md:hidden"
+  ></div>
+
+  <ul
+    id="mobile-menu"
+    class="fixed inset-x-0 top-0 z-50 m-0 flex w-full -translate-y-full list-none flex-col items-center gap-4 bg-[#1b1824] pt-6 pb-8 text-3xl transition-transform duration-300 ease-in-out md:static md:w-auto md:translate-y-0 md:flex-row md:bg-transparent md:p-0 md:text-base"
+  >
+    {pages.map((item, index) => {
       const isActive =
         item.url === "/"
           ? currentPath === "/"
           : currentPath === item.url || currentPath.startsWith(`${item.url}/`);
 
       return (
-        <li>
+        <li
+          class={
+            index === 0
+              ? "relative flex w-full items-center justify-center md:w-auto"
+              : undefined
+          }
+        >
           <a
             href={item.url}
             aria-current={isActive ? "page" : undefined}
             class:list={[
-              "text-[#1b1824] hover:text-[#6c2bd9]",
-              isActive ? "font-bold text-[#6c2bd9]" : "font-light",
+              "hover:text-[#6c2bd9]",
+              isActive
+                ? "font-bold text-[#6c2bd9]"
+                : "font-light text-[#f0fdfa] md:text-[#1b1824]",
             ]}
           >
             {item.name}
           </a>
+
+          {index === 0 && (
+            <button
+              type="button"
+              id="mobile-navbar-close"
+              aria-label="Close menu"
+              class="absolute right-4 text-[#f0fdfa] hover:text-[#6c2bd9] md:hidden"
+            >
+              <svg
+                class="h-7 w-7"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          )}
         </li>
       );
     })}
   </ul>
 </nav>
+
+<script>
+  const setupMobileNavbar = () => {
+    const openBtn = document.getElementById("mobile-navbar-toggle");
+    const closeBtn = document.getElementById("mobile-navbar-close");
+    const menu = document.getElementById("mobile-menu");
+    const backdrop = document.getElementById("mobile-backdrop");
+
+    if (!openBtn || !closeBtn || !menu || !backdrop) return;
+
+    const openMenu = () => {
+      menu.classList.remove("-translate-y-full");
+      backdrop.classList.remove("hidden");
+      openBtn.setAttribute("aria-expanded", "true");
+    };
+
+    const closeMenu = () => {
+      menu.classList.add("-translate-y-full");
+      backdrop.classList.add("hidden");
+      openBtn.setAttribute("aria-expanded", "false");
+    };
+
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    backdrop.addEventListener("click", closeMenu);
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+  };
+
+  setupMobileNavbar();
+  document.addEventListener("astro:after-swap", setupMobileNavbar);
+</script>
