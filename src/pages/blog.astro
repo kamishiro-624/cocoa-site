@@ -1,6 +1,8 @@
 ---
 import Navbar from '../components/navbar.astro';
-import BlogCard from '../components/blog-card.astro';
+import BlogCard from '../components/blog/blog-card.astro';
+
+import placeholder from '../assets/kami-profile.png';
 
 import '../styles/global.css';
 ---
@@ -18,18 +20,12 @@ import '../styles/global.css';
         <h1 class="text-4xl text-bold">Blog</h1>
     </div>
 
-    <div class="flex flex-grid grid-cols-1 sm:grid-cols-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10">
         <BlogCard 
             title="My First Blog Post" 
             description="This is a brief description of my first blog post." 
-            image="/path/to/image.jpg" 
-            href="/blog/my-first-blog-post" 
-        />
-        <BlogCard 
-            title="Another Blog Post" 
-            description="This is a brief description of another blog post." 
-            image="/path/to/image2.jpg" 
-            href="/blog/another-blog-post" 
+            image={placeholder.src}
+            href="/blog/1"
         />
     </div>
 </body>
