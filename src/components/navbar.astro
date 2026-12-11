@@ -3,8 +3,11 @@ const pages = [
   { name: "Home", url: "/" },
   { name: "Projects", url: "/projects" },
   { name: "About", url: "/about" },
-  { name: "Contact", url: "/contact" }
+  { name: "Contact", url: "/contact" },
 ];
+
+const rawPath = Astro.url.pathname;
+const currentPath = rawPath === "/" ? "/" : rawPath.replace(/\/$/, "");
 ---
 
 <nav class="flex items-center justify-between bg-[#faf5ff] p-4">
@@ -13,12 +16,26 @@ const pages = [
   </a>
 
   <ul class="flex list-none gap-4 m-0 p-0">
-    {pages.map((item) => (
-      <li>
-        <a href={item.url} class="font-light text-[#1b1824] hover:text-[#6c2bd9]">
-          {item.name}
-        </a>
-      </li>
-    ))}
+    {pages.map((item) => {
+      const isActive =
+        item.url === "/"
+          ? currentPath === "/"
+          : currentPath === item.url || currentPath.startsWith(`${item.url}/`);
+
+      return (
+        <li>
+          <a
+            href={item.url}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "text-[#1b1824] hover:text-[#6c2bd9]",
+              isActive ? "font-bold text-[#6c2bd9]" : "font-light",
+            ]}
+          >
+            {item.name}
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </nav>
