@@ -1,6 +1,8 @@
 ---
 import Navbar from '../components/navbar.astro';
 
+import bannerImage from "../assets/kami-banner.jpeg"; // placeholder for now
+
 import '../styles/global.css';
 ---
 
@@ -12,9 +14,19 @@ import '../styles/global.css';
 </head>
 
 <body class="bg-[#faf5ff] mx-7 sm:mx-20 my-20">
-    <Navbar />
-    <div class="flex items-center justify-center">
-        <h1 class="text-4xl text-bold">Contact Me</h1>
-    </div>
+     <Navbar />
+
+        <div class="relative flex items-center justify-center h-64 w-full overflow-hidden">
+            <img
+                src={bannerImage.src}
+                alt="Banner background"
+                class="absolute inset-0 w-full h-full object-cover opacity-30"
+            />
+            <div class="absolute inset-0 flex items-center justify-center bg-[#1b18246a]">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-[#faf5ff] text-center">
+                    Contact Information
+                </h1>
+            </div>
+        </div>
 </body>
 </html>
