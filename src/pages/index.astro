@@ -65,18 +65,14 @@ import { Image } from "astro:assets";
                     , an aspiring high school software developer.
                 </p>
                 <p class="text-[#6b5e7a] mt-1">
-                    Place holder text belongs here where the text will be
-                    replaced with non-placeholder text after the placeholder
-                    text has been replaced by the other text. After replacing
-                    the placeholder text, the text not replaced by the
-                    placeholder text will not be replaced by placeholder text
-                    because the placeholder text has already been replaced by
-                    non-placeholder test. The text that has been replaced by the
-                    placeholder text before the placeholder text has been
-                    replaced by the other text is the non-placeholder text that
-                    preceded the placeholder text, meaning the placeholder text
-                    is actually the other text that was supposed to replace the
-                    placeholder text.
+                    I love building small projects and making useful stuff that
+                    works. Currently, I'm focusing on{" "}
+                    <span class="italic">
+                        web development and full-stack skills
+                    </span>
+                    , one of the main reasons I made this website. Feel free to
+                    look around, check out my projects, and reach out if you
+                    would like to get in touch or collaborate on something! :3
                 </p>
             </div>
         </div>
@@ -93,49 +89,51 @@ import { Image } from "astro:assets";
                 I know a few languages, including basic C, Java, HTML, CSS, JS,
                 TS, and some Luau. I plan to learn a few more lower level
                 languages like C++ and Rust, and I also plan to learn a few web
-                development frameworks like ReactJS and Vue.
-                    <br><br>
-                I enjoy making small projects like game clients and engines, especially
-                for games that I play often like Project Sekai and Minecraft. Other than
-                coding, I'm a seasoned pianist and flautist. I'm currently looking for
-                opportunities to apply my coding skills to music in some way, as both fields
+                development frameworks like ReactJS and Vue. In fact, this
+                website was made with Astro and TailwindCSS!
+                <br />
+                <br />I enjoy making small projects like game clients and
+                engines, especially for games that I play often like Project
+                Sekai and Minecraft. Other than coding, I'm a seasoned pianist
+                and flautist. I also post videos about the games I play on my
+                YouTube channel! I'm currently looking for opportunities to
+                apply my coding skills to music in some way, as both fields
                 interest me greatly.
             </p>
 
             <!-- TODO: Anchor the header at the top of the terminal -->
-            <div id="about-me-terminal" class="
-                flex flex-col
-                select-none 
-                bg-[#1b1824] 
-                w-auto 
-                sm:w-2/5 
-                px-0 
-                py-0 
-                rounded-lg 
-                shadow-lg 
-                h-60 
+            <div
+                id="about-me-terminal"
+                class="flex flex-col
+                select-none
+                bg-[#1b1824]
+                w-auto
+                sm:w-2/5
+                px-0
+                py-0
+                rounded-lg
+                shadow-lg
+                h-60
                 overflow-hidden
                 border-2
-                border-[#4a2d64]
-            ">
-
-            <div class="
-                overflow-y-auto
-                shrink-0 
-                border-b 
-                border-[#461f68] 
-                bg-[#14111a] 
-                px-3.5 py-2 
-                text-sm 
-                text-[#988ba8] 
-                font-mono
-            ">about-me.bat</div>
+                border-[#4a2d64]"
+            >
+                <div
+                    class="overflow-y-auto
+                shrink-0
+                border-b
+                border-[#461f68]
+                bg-[#14111a]
+                px-3.5 py-2
+                text-sm
+                text-[#988ba8]
+                font-mono"
+                >
+                    about-me.bat
+                </div>
 
                 <AboutMeTerminal />
             </div>
         </div>
-        
-        <BannerParallax bgImage={KamiBanner.src} height={45} speed={0.5} angle={-3} />
-
     </body>
 </html>

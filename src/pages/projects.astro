@@ -1,10 +1,17 @@
 ---
-import kamiImage from '../assets/kami-profile.png';
-import HQOLImage from '../assets/project-icons/hqol-icon.png';
+import KanjiliteImage from "../assets/project-icons/kanjilite-icon.png";
+import HQOLImage from "../assets/project-icons/hqol-icon.png";
+import CImage from "../assets/project-icons/c-icon.png";
+import JavaImage from "../assets/project-icons/java-icon.png";
+import NatsumeifyImage from "../assets/project-icons/natsumeify-icon.png";
+import CampusImage from "../assets/project-icons/campus-icon.png";
+import HalfAdderImage from "../assets/project-icons/halfadder-icon.png";
 
-import Navbar from '../components/navbar.astro';
-import Tile from '../components/projects/project-tile.astro';
-import '../styles/global.css';
+import kamiImage from "../assets/kami-profile.png";
+
+import Navbar from "../components/navbar.astro";
+import Tile from "../components/projects/project-tile.astro";
+import "../styles/global.css";
 ---
 
 <!doctype html>
@@ -22,24 +29,60 @@ import '../styles/global.css';
         <Navbar />
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
             <Tile
-                title="HousingQOL" 
+                title="HousingQOL"
                 description="A ChatTriggers module with various features for Hypixel Housing"
-                image={HQOLImage.src} 
+                image={HQOLImage.src}
                 href="https://github.com/kamishiro-624/HousingQOL"
+                tags={["JavaScript", "ChatTriggers", "Minecraft"]}
             />
             <Tile
                 title="kanjilite"
                 description="A static, unofficial client for WaniKani."
-                image={kamiImage.src}
+                image={KanjiliteImage.src}
                 href="https://github.com/kamishiro-624/kanjilite"
+                tags={[
+                    "JavaScript",
+                    "React",
+                    "Vite",
+                    "WaniKani",
+                    "AI Assisted",
+                ]}
             />
             <Tile
-                title="C projects"
+                title="C Projects"
                 description="A collection of small scripts and games I made in C!"
-                image={kamiImage.src}
+                image={CImage.src}
                 href="https://github.com/kamishiro-624/C-projects"
+                tags={["C", "Collection"]}
+            />
+            <Tile
+                title="Java Projects"
+                description="A collection of small scripts and games I made in Java!"
+                image={JavaImage.src}
+                href="https://github.com/kamishiro-624/java-projects"
+                tags={["Java", "Collection"]}
+            />
+            <Tile
+                title="Natsumeify"
+                description="A small ChatTriggers/ctjs module that intercepts outgoing chat messages and reformats into the style of Sakasaki Natsume."
+                image={NatsumeifyImage.src}
+                href="https://github.com/kamishiro-624/natsumeify"
+                tags={["JavaScript", "ChatTriggers", "Minecraft"]}
+            />
+            <Tile
+                title="inf-campus-grade-hider"
+                description="Userscript that hides grades on the Infinite Campus dashboard until they are clicked on by the user."
+                image={CampusImage.src}
+                href="https://github.com/kamishiro-624/inf-campus-grade-hider"
+                tags={["JavaScript", "USerscipt"]}
+            />
+            <Tile
+                title="Half Adder"
+                description="A half adder made with transistors and resistors as my first circuit."
+                image={HalfAdderImage.src}
+                href="https://github.com/kamishiro-624/half-adder"
+                tags={["PCB"]}
             />
         </div>
-
     </body>
 </html>
