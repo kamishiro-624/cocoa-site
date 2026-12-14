@@ -5,6 +5,7 @@ interface Props {
     minMobileHeight?: number; // px floor on small screens
     speed?: number; // 0.2 (subtle) to 1.0 (full top-to-bottom pan)
     overlayClass?: string;
+    angle?: number; // degrees, e.g., 3 or -3
 }
 
 const {
@@ -13,6 +14,7 @@ const {
     minMobileHeight = 360,
     speed = 0.8,
     overlayClass = "bg-black/50",
+    angle = 0
 } = Astro.props;
 ---
 
@@ -22,11 +24,14 @@ const {
     style={`--desktop-h: ${height}vh; --mobile-min-h: ${minMobileHeight}px;`}
     class="relative my-12 sm:my-16 flex items-center px-5 py-16 sm:px-6 sm:py-12 text-white min-h-[var(--mobile-min-h)] sm:min-h-[var(--desktop-h)]"
 >
-    <div class="absolute inset-0 -z-10 -skew-y-3 overflow-hidden">
+    <div
+        style={`transform: skewY(${angle}deg);`}
+        class="absolute inset-0 -z-10 overflow-hidden"
+    >
         <div
             data-parallax-bg
-            style={`background-image: url('${bgImage}'); background-position: center 0%;`}
-            class="absolute -inset-x-4 -inset-y-12 skew-y-3 bg-cover bg-no-repeat will-change-[background-position]"
+            style={`background-image: url('${bgImage}'); background-position: center 50%; transform: skewY(${-angle}deg);`}
+            class="absolute -inset-x-4 -inset-y-16 bg-cover bg-no-repeat will-change-[background-position]"
         >
             <div class={`absolute inset-0 ${overlayClass}`}></div>
         </div>
@@ -38,42 +43,36 @@ const {
 </section>
 
 <script>
-    function initParallax() {
+    const updateParallax = () => {
         const sections = document.querySelectorAll<HTMLElement>(
             "[data-parallax-section]",
         );
         if (!sections.length) return;
 
-        const updateParallax = () => {
-            const vh = window.innerHeight || 1;
+        const vh = window.innerHeight || 1;
 
-            sections.forEach((section) => {
-                const bg =
-                    section.querySelector<HTMLElement>("[data-parallax-bg]");
-                if (!bg) return;
+        sections.forEach((section) => {
+            const bg = section.querySelector<HTMLElement>("[data-parallax-bg]");
+            if (!bg) return;
 
-                const speed = parseFloat(section.dataset.speed || "0.8");
-                const rect = section.getBoundingClientRect();
+            const speed = parseFloat(section.dataset.speed || "0.8");
+            const rect = section.getBoundingClientRect();
 
-                if (rect.bottom > 0 && rect.top < vh) {
-                    // 0 when entering bottom of screen -> 1 when leaving top
-                    const progress = (vh - rect.top) / (vh + rect.height);
-                    const clamped = Math.max(0, Math.min(1, progress));
+            if (rect.bottom > 0 && rect.top < vh) {
+                const progress = (vh - rect.top) / (vh + rect.height);
+                const clamped = Math.max(0, Math.min(1, progress));
 
-                    // Center around 50% and sweep across the image height
-                    const range = 100 * speed; // speed = 1 sweeps 0% -> 100%
-                    const posY = 50 + (clamped - 0.5) * range;
+                const range = 100 * speed;
+                const posY = 50 + (clamped - 0.5) * range;
 
-                    bg.style.backgroundPosition = `center ${posY.toFixed(2)}%`;
-                }
-            });
-        };
+                bg.style.backgroundPosition = `center ${posY.toFixed(2)}%`;
+            }
+        });
+    };
 
-        window.addEventListener("scroll", updateParallax, { passive: true });
-        window.addEventListener("resize", updateParallax, { passive: true });
-        updateParallax();
-    }
-
-    initParallax();
-    document.addEventListener("astro:after-swap", initParallax);
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    window.addEventListener("resize", updateParallax, { passive: true });
+    
+    updateParallax();
+    document.addEventListener("astro:after-swap", updateParallax);
 </script>
