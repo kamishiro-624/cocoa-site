@@ -1,7 +1,10 @@
 ---
 import Navbar from "../../components/navbar.astro";
+import Screenshot from "../../assets/blog/2/screenshot.png";
+import ExpImg from "../../components/expand-img.astro";
 
 import "../../styles/global.css";
+import { Image } from "astro:assets";
 ---
 
 <!doctype html>
@@ -18,7 +21,7 @@ import "../../styles/global.css";
         </div>
 
         <div>
-            <h2 class="text-2xl mt-10 xl:mx-60">Introduction</h2>
+            <h2 class="text-2xl mt-10 xl:mx-60 font-semibold">Introduction</h2>
 
             <p class="text-lg mt-4 xl:mx-60">
                 Recently, I've been working with web design and toolchains. I've
@@ -27,6 +30,23 @@ import "../../styles/global.css";
                 which I thought was pretty cool and definitely a big difference
                 from JavaScript.
             </p>
+            <div class="mt-10 xl:mx-60 flex flex-col md:flex-row items-center gap-8">
+                <p class="text-lg w-full md:w-1/2">
+                    Other than this website, I've worked on a 3D Model viewer
+                    for Project Sekai that runs in the browser. It lets the user
+                    zoom around and customize costumes and accessories. Once I
+                    finish bug fixes and implementing all the other characters,
+                    I may release it to the public. The licensing and copyright
+                    of those assets carry some legal weight, however, so I don't
+                    think the database will be open sourced.
+                </p>
+
+                <div class="w-full md:w-1/2">
+                    <ExpImg image={Screenshot} class="border-2 border-[#b45309] rounded-2xl" />
+                </div>
+            </div>
+
+            
         </div>
     </body>
 </html>
