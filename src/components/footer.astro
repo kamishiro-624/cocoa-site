@@ -1,0 +1,51 @@
+---
+interface Props {
+    background: string; // path
+}
+
+const { background } = Astro.props;
+---
+
+<footer id="footer-container" class="w-full bg-[#e9d5ff9a] rounded-lg mt-20">
+    <div class="relative overflow-hidden py-2 px-1">
+        <div
+            id="footer-bg"
+            class="absolute inset-0 bg-cover opacity-40 pointer-events-none transition-[background-position] duration-300 ease-out"
+            style={`background-image: url(${background}); background-position: 50% 40%;`}
+        ></div>
+
+        <div class="relative z-10">
+            <p class="text-center text-[#1b1824] font-semibold text-[0.875rem]">
+                Made with 愛 and without AI by kamishiro &gt;.&lt;
+            </p>
+            <p class="font-light text-[0.8rem] text-center">
+                Last Updated: 12/17/2026
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const container = document.getElementById('footer-container');
+    const bg = document.getElementById('footer-bg');
+
+    if (container && bg) {
+        const range = 30;
+        const min = 50 - range / 2;
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const ratioX = (e.clientX - rect.left) / rect.width;
+            const ratioY = (e.clientY - rect.top) / rect.height;
+
+            const x = min + ratioX * range; // math :p
+            const y = min + ratioY * range;
+
+            bg.style.backgroundPosition = `${x}% ${y}%`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            bg.style.backgroundPosition = '50% 40%'; // reset
+        });
+    }
+</script>

@@ -4,11 +4,13 @@ import YoutubeIcon from "../assets/youtube-icon.svg";
 import KamiPFP from "../assets/kami-profile.png";
 import KamiBanner from "../assets/kami-banner.jpeg";
 import NatsumeBanner from "../assets/natsume-banner.png";
+import KamiBanner2 from "../assets/kami-banner-2.png";
 
 import "../styles/global.css";
 import Navbar from "../components/navbar.astro";
 import BannerParallax from "../components/index/banner-parallax.astro";
 import AboutMeTerminal from "../components/index/aboutme-terminal.astro";
+import Footer from "../components/footer.astro";
 
 import { Image } from "astro:assets";
 ---
@@ -184,6 +186,6 @@ import { Image } from "astro:assets";
             </div>
         </div>
 
-        
+        <Footer background={KamiBanner2.src}/>
     </body>
 </html>
