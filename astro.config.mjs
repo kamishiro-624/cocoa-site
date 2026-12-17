@@ -5,4 +5,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  site: 'https://kamishiro.github.io',
+  base: '/kamishiro-dev',
 });
