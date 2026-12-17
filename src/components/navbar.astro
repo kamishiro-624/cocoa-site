@@ -1,10 +1,12 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 const pages = [
-  { name: "Home", url: "/" },
-  { name: "Projects", url: "/projects" },
-  { name: "About", url: "/about" },
-  { name: "Contact", url: "/contact" },
-  { name: "Blog", url: "/blog" },
+  { name: "Home", url: "${base}/" },
+  { name: "Projects", url: "${base}/projects" },
+  { name: "About", url: "${base}/about" },
+  { name: "Contact", url: "${base}/contact" },
+  { name: "Blog", url: "${base}/blog" },
 ];
 
 const rawPath = Astro.url.pathname;
